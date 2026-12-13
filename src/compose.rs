@@ -24,11 +24,11 @@
 //!   verbatim).
 //! - **Mesh.primitive** → `material`.
 //! - **Material** → every texture slot (core + all extensions), via
-//!   [`Material::map_texture_ids`].
+//!   [`Material::map_texture_ids`](crate::material::Material::map_texture_ids).
 //! - **Skin** → `skeleton`, `root_node`.
 //! - **Skeleton** → every joint `NodeId`.
 //! - **Animation channel target** → `node`.
-//! - **AudioEmitter** → `source` ([`AudioSourceId`]).
+//! - **AudioEmitter** → `source` ([`AudioSourceId`](crate::audio::AudioSourceId)).
 //!
 //! The source's [`roots`](Scene3D::roots) are remapped and appended to
 //! the destination's roots, so both scenes' forests draw together. The

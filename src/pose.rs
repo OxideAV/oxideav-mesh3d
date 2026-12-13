@@ -15,7 +15,7 @@
 //! Scene3D::joint_matrices_with / world_mesh_with →  deformed geometry
 //! ```
 //!
-//! Sampler semantics are those of [`AnimationSampler::sample`] (glTF
+//! Sampler semantics are those of [`AnimationSampler::sample`](crate::animation::AnimationSampler::sample) (glTF
 //! 2.0 Appendix C): clamp outside the keyframe range, Step / Linear
 //! (SLERP for rotations) / cubic-spline Hermite in between. On top of
 //! that, `sample_pose` **renormalises rotation quaternions** — the

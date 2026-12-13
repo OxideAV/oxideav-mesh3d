@@ -1514,7 +1514,7 @@ impl Primitive {
     /// in the unit-cubed of [`Primitive::positions`] (matching the parent
     /// [`crate::Scene3D::unit`] — metres³ by default). **The result is
     /// only physically meaningful for a closed two-manifold surface**
-    /// (i.e. one for which [`Primitive::is_closed_manifold`] returns
+    /// (i.e. one for which `Primitive::is_closed_manifold` returns
     /// `true`); for an open/non-manifold mesh the sum is still well-
     /// defined arithmetically but no longer corresponds to a true
     /// enclosed volume.
@@ -1727,7 +1727,7 @@ impl Primitive {
     ///   reports the same centre of mass as the equivalent
     ///   right-side-out cube.
     /// * Only physically meaningful for a closed two-manifold (see
-    ///   [`Primitive::is_closed_manifold`]); arithmetically
+    ///   `Primitive::is_closed_manifold`); arithmetically
     ///   well-defined regardless. An open surface (a hemisphere, a
     ///   plane) produces an answer that depends on where the origin
     ///   sits because the surface-cancellation argument no longer
@@ -2355,7 +2355,7 @@ impl Primitive {
     ///   diagonals — same caveat as [`Primitive::signed_volume`]'s
     ///   sign-vs-volume relationship.
     /// * Only physically meaningful for a closed two-manifold (see
-    ///   [`Primitive::is_closed_manifold`]); arithmetically well-defined
+    ///   `Primitive::is_closed_manifold`); arithmetically well-defined
     ///   regardless.
     /// * **Does not mutate `self`.** Pure; cost `O(triangle_count)`.
     ///
@@ -3094,7 +3094,7 @@ impl Primitive {
     /// extractor counterpart to a degenerate-triangle count. A boundary
     /// edge sits on a hole, a crack, or the open rim of a non-closed
     /// surface; a closed two-manifold mesh
-    /// ([`Primitive::is_closed_manifold`]) has **none**. Each returned
+    /// (`Primitive::is_closed_manifold`) has **none**. Each returned
     /// `[u32; 2]` is the edge's two vertex-pool indices in ascending
     /// order (`[min(a, b), max(a, b)]`), so the pair is canonical
     /// regardless of which triangle's winding first introduced it.
@@ -5055,7 +5055,7 @@ impl Primitive {
     /// (so `Triangles` / `TriangleStrip` / `TriangleFan` all feed in,
     /// with the strip alternating-winding rule honoured) and runs the
     /// Möller-Trumbore ray-triangle intersection (see
-    /// [`crate::ray::intersect_triangle`]). Returns the [`RayHit`]
+    /// [`crate::ray::intersect_triangle`]). Returns the [`RayHit`](crate::ray::RayHit)
     /// with the smallest `t ≥ 0` (closest along the ray), or `None`
     /// when nothing within `t_max` is struck.
     ///
@@ -5609,7 +5609,7 @@ impl Mesh {
     ///
     /// **Only physically meaningful when every contained primitive is
     /// a closed two-manifold surface** (see
-    /// [`Primitive::is_closed_manifold`]). A mesh that bundles, say, a
+    /// `Primitive::is_closed_manifold`). A mesh that bundles, say, a
     /// closed cube with a non-closed UV strip will report the cube's
     /// signed volume plus an open-mesh leak from the strip; the leak
     /// is well-defined arithmetically but doesn't correspond to a

@@ -2,7 +2,7 @@
 //! metadata.
 //!
 //! The container is [`Scene3D`]. Every collection it owns
-//! ([`Node`], [`Mesh`](crate::Mesh), [`Material`](crate::Material),
+//! ([`Node`], [`Mesh`], [`Material`],
 //! ...) is addressed by an `IdT(u32)` newtype that indexes into the
 //! corresponding `Vec`. This keeps the model arena-friendly — clones
 //! are cheap, identity is comparable, and serde round-tripping works
@@ -118,7 +118,7 @@ impl BoundingBox {
 
     /// Grow the box to include `p`. Returns a new box; the input is
     /// left unchanged. NaN components are kept as-is on the
-    /// existing box (they are not propagated by [`from_points`] either).
+    /// existing box (they are not propagated by `from_points` either).
     pub fn expand(self, p: [f32; 3]) -> Self {
         Self {
             min: [
@@ -1196,7 +1196,7 @@ impl Scene3D {
             .sum()
     }
 
-    /// Sum of every mesh primitive's [`Primitive::surface_area`] in the
+    /// Sum of every mesh primitive's [`Primitive::surface_area`](crate::mesh::Primitive::surface_area) in the
     /// scene's local unit-squared (matching [`Scene3D::unit`]). This
     /// does *not* apply node transforms — primitives instanced by
     /// multiple nodes contribute their unscaled area once per mesh,
@@ -1262,7 +1262,7 @@ impl Scene3D {
     ///
     /// **Only physically meaningful when each contained mesh is a
     /// closed two-manifold surface.** See
-    /// [`crate::Primitive::is_closed_manifold`] /
+    /// `crate::Primitive::is_closed_manifold` /
     /// [`crate::Primitive::edge_manifold_report`].
     pub fn signed_volume(&self) -> f64 {
         self.meshes.iter().map(|m| m.signed_volume()).sum()
@@ -1292,7 +1292,7 @@ impl Scene3D {
     ///
     /// **Only physically meaningful when each contained mesh is a
     /// closed two-manifold surface.** See
-    /// [`crate::Primitive::is_closed_manifold`] /
+    /// `crate::Primitive::is_closed_manifold` /
     /// [`crate::Primitive::edge_manifold_report`]. An open patch (a
     /// hemisphere, a plane) gives an answer that depends on where the
     /// origin sits because the surface-cancellation argument no longer
@@ -1345,7 +1345,7 @@ impl Scene3D {
     ///
     /// **Only physically meaningful when each contained mesh is a
     /// closed two-manifold surface.** See
-    /// [`crate::Primitive::is_closed_manifold`] /
+    /// `crate::Primitive::is_closed_manifold` /
     /// [`crate::Primitive::edge_manifold_report`]. An open patch yields
     /// a tensor that depends on where the origin sits in the mesh's
     /// frame because the closed-mesh boundary-term cancellation no

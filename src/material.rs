@@ -1176,7 +1176,7 @@ impl Material {
     /// This is the read-side companion of
     /// [`map_texture_ids`](Self::map_texture_ids):
     /// [`Scene3D::validate`](crate::Scene3D::validate) walks this list
-    /// to check every referenced [`TextureId`](crate::TextureId) is
+    /// to check every referenced [`TextureId`] is
     /// live, so a texture slot added to the model in the future cannot
     /// silently escape validation, and generic consumers (resource
     /// collectors, dependency walkers) never have to enumerate the
@@ -1232,7 +1232,7 @@ impl Material {
         out
     }
 
-    /// Rewrite **every** [`TextureId`](crate::TextureId) this material
+    /// Rewrite **every** [`TextureId`] this material
     /// references through `f`, in place.
     ///
     /// Walks all texture slots — the core metallic-roughness maps

@@ -5,9 +5,9 @@
 //!
 //! * [`Ray`] — value type with `origin` + (non-unit-required) `direction`,
 //!   plus a `point_at(t)` helper.
-//! * [`BoundingBox::intersect_ray`] (in `scene.rs`) — slab test returning
+//! * [`BoundingBox::intersect_ray`](crate::scene::BoundingBox::intersect_ray) (in `scene.rs`) — slab test returning
 //!   the entry / exit parametric distances along the ray.
-//! * [`Primitive::intersect_ray`] / [`Primitive::any_ray_intersection`]
+//! * [`Primitive::intersect_ray`](crate::mesh::Primitive::intersect_ray) / [`Primitive::any_ray_intersection`](crate::mesh::Primitive::any_ray_intersection)
 //!   (in `mesh.rs`) — closest-hit / shadow-ray queries against the
 //!   primitive's triangle tessellation.
 //!
