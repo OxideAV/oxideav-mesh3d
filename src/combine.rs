@@ -153,16 +153,16 @@ fn merge_all(rest: &[&Primitive], base: &Primitive) -> Primitive {
                 None => dst.extend(std::iter::repeat_n(FILL_WEIGHTS, vcount)),
             }
         }
-        for s in 0..uv_sets {
+        for (s, dst) in out.uvs.iter_mut().enumerate() {
             match p.uvs.get(s) {
-                Some(src) => append_or_fill(&mut out.uvs[s], src, vcount, FILL_UV),
-                None => out.uvs[s].extend(std::iter::repeat_n(FILL_UV, vcount)),
+                Some(src) => append_or_fill(dst, src, vcount, FILL_UV),
+                None => dst.extend(std::iter::repeat_n(FILL_UV, vcount)),
             }
         }
-        for s in 0..color_sets {
+        for (s, dst) in out.colors.iter_mut().enumerate() {
             match p.colors.get(s) {
-                Some(src) => append_or_fill(&mut out.colors[s], src, vcount, FILL_COLOR),
-                None => out.colors[s].extend(std::iter::repeat_n(FILL_COLOR, vcount)),
+                Some(src) => append_or_fill(dst, src, vcount, FILL_COLOR),
+                None => dst.extend(std::iter::repeat_n(FILL_COLOR, vcount)),
             }
         }
 

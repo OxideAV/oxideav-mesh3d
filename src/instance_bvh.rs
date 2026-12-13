@@ -459,8 +459,7 @@ impl InstanceBvh {
             if node.instance_count > 0 {
                 let first = node.left_or_first as usize;
                 let end = (first + node.instance_count as usize).min(self.instances.len());
-                for i in first..end {
-                    let inst = &self.instances[i];
+                for (i, inst) in self.instances.iter().enumerate().take(end).skip(first) {
                     if ray
                         .slab(&inst.bounds.min, &inst.bounds.max, t_min, *t_max)
                         .is_some()
