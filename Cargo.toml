@@ -25,7 +25,7 @@ registry = ["dep:oxideav-core"]
 [dependencies]
 # Optional under the `registry` feature so consumers can use the type
 # model without pulling the framework dependency tree.
-oxideav-core = { version = "0.1", optional = true }
+oxideav-core = { version = "0.3", optional = true }
 # `extras: HashMap<String, serde_json::Value>` round-trips loss-tolerant
 # side-channel data from non-glTF formats (FBX/USD/OBJ extensions).
 serde = { version = "1", features = ["derive"] }
